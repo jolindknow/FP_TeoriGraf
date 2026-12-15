@@ -1,7 +1,7 @@
 """Tugas Praktikum - The Knight's Tour (open & closed tour)
 dengan backtracking + heuristik Warnsdorff."""
 
-MOVES = [(2,1),(2,-1),(1,2),(-1,2),(-2,1),(-2,-1),(1,-2),(-1,-2)] # digit pertama atas(+) bawah(-), digit kedua kanan(+) kiri(-)
+MOVES = [(2,1),(2,-1),(1,2),(-1,2),(-2,1),(-2,-1),(1,-2),(-1,-2)] # digit pertama bawah(+) atas(-), digit kedua kanan(+) kiri(-)
 
 def neighbors(n, r, c, board):
     return [(r+dr, c+dc) for dr, dc in MOVES
