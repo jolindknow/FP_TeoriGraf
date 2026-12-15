@@ -66,27 +66,31 @@ def draw(path, n, closed, fname):
     xs, ys = zip(*pts)
     ax.plot(xs, ys, "k-", lw=1.5)
     ax.plot(xs[0], ys[0], "ko", ms=8)                  # titik awal
-    if len(pts) > 1:                                   # panah di akhir
-        ax.annotate("", xy=pts[-1], xytext=pts[-2],
-                    arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5,
-                                    mutation_scale=18, shrinkA=0, shrinkB=6 if closed else 0))
+    ax.annotate("", xy=pts[-1], xytext=pts[-2],        # panah di akhir
+                arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5,
+                                mutation_scale=18, shrinkA=0, shrinkB=6 if closed else 0))
     ax.set_aspect("equal"); ax.axis("off")
     fig.savefig(fname, dpi=120, bbox_inches="tight"); plt.close(fig)
     print("Rute disimpan ke", fname)
 
-def main():
-    n = int(input("Ukuran papan N (default 8): ") or 8)
-    r = int(input(f"Baris awal 1-{n} (default 1): ") or 1) - 1
-    c = int(input(f"Kolom awal 1-{n} (default 5): ") or min(5, n)) - 1
-    mode = input("Jenis tour: (o)pen / (c)losed (default open): ").lower()
-    closed = mode.startswith("c")
+def ask(label, low, high):
+    while True:
+        text = input(f"{label} ({low}-{high}): ").strip()
+        if text.isdecimal() and low <= int(text) <= high:
+            return int(text)
+        print(f"Masukkan angka {low} sampai {high}.")
 
-    if not (0 <= r < n and 0 <= c < n):
-        print("Titik awal di luar papan."); return
-    if closed and (n % 2 or n < 6):
-        print("Closed tour tidak ada untuk N ganjil atau N < 6."); return
-    if n < 5 and n != 1:
-        print("Tour penuh tidak ada untuk N = 2,3,4."); return
+def main():
+    n = ask("Ukuran papan N", 5, 10)
+    r = ask("Baris awal", 1, n) - 1
+    c = ask("Kolom awal", 1, n) - 1
+    mode = ""
+    while mode not in ("o", "c"):
+        mode = input("Jenis tour (o = open, c = closed): ").strip().lower()
+    closed = mode == "c"
+
+    if closed and n % 2:
+        print("Closed tour tidak ada untuk N ganjil."); return
     if not closed and n % 2 and (r + c) % 2:
         print("Untuk N ganjil, open tour tidak ada dari kotak ini."); return
 
@@ -95,7 +99,7 @@ def main():
         print("Solusi tidak ditemukan."); return
 
     print("\nUrutan langkah pada papan:"); print_board(board)
-    print("\nRute:", " ".join(f"{chr(97+cc)}{n-rr}" for rr, cc in path))
+    print("\nRute (baris,kolom):", " ".join(f"({rr+1},{cc+1})" for rr, cc in path))
     if closed: print("Langkah terakhir menyerang kotak awal -> closed tour")
     draw(path, n, closed, "rute_knights_tour.png")
 
