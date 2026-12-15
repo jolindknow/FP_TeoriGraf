@@ -1,8 +1,7 @@
 """Tugas Praktikum - The Knight's Tour (open & closed tour)
 dengan backtracking + heuristik Warnsdorff."""
 
-# urutan ini juga menjadi penentu kalau nilai heuristik seri
-MOVES = [(2,1),(2,-1),(1,2),(-1,2),(-2,1),(-2,-1),(1,-2),(-1,-2)]
+MOVES = [(2,1),(2,-1),(1,2),(-1,2),(-2,1),(-2,-1),(1,-2),(-1,-2)] # digit pertama atas(+) bawah(-), digit kedua kanan(+) kiri(-)
 
 def neighbors(n, r, c, board):
     return [(r+dr, c+dc) for dr, dc in MOVES
