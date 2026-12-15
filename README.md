@@ -82,10 +82,10 @@ Alasan heuristiknya: kotak yang sulit dijangkau (sedikit tetangga) dikunjungi le
 
 ### 2.4 Fitur Tambahan
 
-- Ukuran papan N dan kotak awal bisa dipilih pengguna.
-- Pilihan mode open atau closed.
-- Validasi (closed untuk N ganjil atau N < 6, tour untuk N = 2 sampai 4).
-- Keluaran berupa papan bernomor, notasi catur rute, dan **gambar rute** (`rute_knights_tour.png`, titik hijau = awal, merah = akhir, garis penutup untuk closed).
+- Ukuran papan N bisa diubah, tidak hanya 8 x 8.
+- Kotak awal bisa dipilih pengguna.
+- Validasi masukan: titik awal di luar papan dan kasus yang tidak punya solusi ditolak sebelum pencarian.
+- Keluaran berupa papan bernomor, notasi catur rute, dan gambar rute (`rute_knights_tour.png`).
 
 ### 2.5 Hasil Uji
 
@@ -118,7 +118,7 @@ Pada closed tour, kotak 64 (posisi b6) menyerang kotak 1 (a8): selisih 1 kolom d
 
 ### 2.6 Kesimpulan
 
-Heuristik Warnsdorff dengan retry acak menemukan open dan closed tour 8 x 8 dengan cepat. Rute divisualisasikan otomatis oleh program sehingga tidak perlu digambar manual.
+Backtracking dengan heuristik Warnsdorff menemukan open dan closed tour 8 x 8 dengan cepat. Rute divisualisasikan otomatis oleh program sehingga tidak perlu digambar manual.
 
 ## Lampiran: Cara Menjalankan
 
