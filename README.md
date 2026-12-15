@@ -62,6 +62,8 @@ Kuda diletakkan di sebuah kotak papan catur 8 x 8, lalu bergerak dengan langkah 
 - **Open tour**: boleh berakhir di kotak mana saja.
 - **Closed tour**: kotak terakhir harus menyerang (satu langkah kuda dari) kotak awal, jadi rute membentuk siklus.
 
+Posisi kotak ditulis sebagai (baris, kolom), dihitung dari pojok kiri atas.
+
 ### 2.2 Konsep Graf
 
 Papan dimodelkan sebagai graf: tiap kotak adalah vertex, dan dua kotak dihubungkan edge kalau jaraknya satu langkah kuda. Open tour = **Hamiltonian path**, closed tour = **Hamiltonian cycle** pada graf ini.
@@ -75,54 +77,48 @@ Catatan: closed tour hanya ada kalau N genap dan N >= 6. Graf kuda itu bipartit 
 3. Urutkan berdasarkan jumlah langkah lanjutan dari kotak itu (paling sedikit didahulukan). Jika nilainya sama, ikuti urutan `MOVES`.
 4. Pindah ke kandidat pertama, lalu ulangi secara rekursif.
 5. Jika buntu, mundur satu langkah (backtrack) dan coba kandidat berikutnya.
-6. Selesai jika 64 kotak terisi.
-7. Untuk closed tour, tour hanya diterima kalau kotak ke-64 menyerang kotak ke-1. Kalau tidak, ulangi lagi.
+6. Selesai jika semua kotak terisi.
+7. Untuk closed tour, pencarian dimulai dari (1,1) dan kotak terakhir harus menyerang (1,1). Cabang dipangkas jika semua kotak penyerang (1,1) sudah terpakai. Siklus yang didapat lalu digeser agar kotak pilihan pengguna menjadi langkah 1.
 
-Alasan heuristiknya: kotak yang sulit dijangkau (sedikit tetangga) dikunjungi lebih dulu supaya tidak terisolasi di akhir.
+Alasan heuristiknya: kotak yang sulit dijangkau (sedikit tetangga) dikunjungi lebih dulu supaya tidak terisolasi di akhir. Program tidak memakai bilangan acak, sehingga masukan yang sama selalu menghasilkan rute yang sama.
 
 ### 2.4 Fitur Tambahan
 
-- Ukuran papan N bisa diubah, tidak hanya 8 x 8.
+- Ukuran papan bisa dipilih dari 5 sampai 10.
 - Kotak awal bisa dipilih pengguna.
-- Validasi masukan: titik awal di luar papan dan kasus yang tidak punya solusi ditolak sebelum pencarian.
-- Keluaran berupa papan bernomor, notasi catur rute, dan gambar rute (`rute_knights_tour.png`).
+- Validasi masukan: angka di luar rentang diminta ulang, dan kasus yang tidak punya solusi ditolak sebelum pencarian.
+- Keluaran berupa papan bernomor, daftar rute (baris, kolom), dan gambar rute (`rute_knights_tour.png`, titik = awal, panah = akhir).
 
 ### 2.5 Hasil Uji
 
-**Open tour** (mulai a8, pojok kiri atas):
+**Open tour** (mulai (1,1), berakhir di (5,4)):
 
 ```
- 1 14 29 52 11 16 19 48
-30 53 12 15 28 49 10 17
-13  2 55 36 51 18 47 20
-54 31 60 39 56 27 50  9
- 3 40 35 64 37 46 21 26
-32 61 38 59 24 57  8 45
-41  4 63 34 43  6 25 22
-62 33 42  5 58 23 44  7
+ 1 26 15 24 29 42 13 32
+16 23 28 43 14 31 56 41
+27  2 25 30 63 54 33 12
+22 17 52 59 44 57 40 55
+ 3 48 21 64 53 62 11 34
+18 51 60 45 58 37  8 39
+47  4 49 20 61  6 35 10
+50 19 46  5 36  9 38  7
 ```
 
-**Closed tour** (mulai a8):
+**Closed tour** (mulai (1,1)):
 
 ```
- 1 16 57 34  3 18 21 44
-56 33  2 17 58 43  4 19
-15 64 53 60 35 20 45 22
-32 55 36 63 52 59 42  5
-37 14 61 54 41 46 23 50
-28 31 40 47 62 51  6  9
-13 38 29 26 11  8 49 24
-30 27 12 39 48 25 10  7
+ 1 26 15 24 43 48 13 40
+16 23 64 49 14 41 44 47
+27  2 25 42 63 46 39 12
+22 17 52 55 50 37 60 45
+ 3 28 21 62 53 56 11 38
+18 31 54 51 36 61  8 59
+29  4 33 20 57  6 35 10
+32 19 30  5 34  9 58  7
 ```
-Pada closed tour, kotak 64 (posisi b6) menyerang kotak 1 (a8): selisih 1 kolom dan 2 baris, jadi valid sebagai langkah kuda. Setiap angka 1 sampai 64 muncul tepat sekali, dan setiap angka berurutan berjarak satu langkah kuda.
+
+Pada closed tour, kotak ke-64 di (2,3) menyerang kotak ke-1 di (1,1): selisih 1 baris dan 2 kolom, sehingga rutenya membentuk siklus.
 
 ### 2.6 Kesimpulan
 
 Backtracking dengan heuristik Warnsdorff menemukan open dan closed tour 8 x 8 dengan cepat. Rute divisualisasikan otomatis oleh program sehingga tidak perlu digambar manual.
-
-## Lampiran: Cara Menjalankan
-
-```
-python3 lis_tree.py
-python3 knights_tour.py      # gambar butuh: pip install matplotlib
-```
